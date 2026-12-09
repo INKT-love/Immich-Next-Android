@@ -4,9 +4,11 @@
 
 ## 当前版本
 
-源码对应 Android r36。应用 ID 为 `app.alextran.immich.albumfolders`，版本为 `3.4.2+3040334`。`Releases` 中保存了 34 个 APK。早期 APK 的对应历史源码修订没有留存，历史发布条目用于下载和归档。
+源码对应 Android r37。应用 ID 为 `app.alextran.immich.albumfolders`，版本为 `3.4.2+3040335`。`Releases` 中保存了 35 个 APK。早期 APK 的对应历史源码修订没有留存，历史发布条目用于下载和归档。
 
 r36 修复 GPU 服务停止后手机误报电脑离线、启动开关被禁用的问题。控制接口分别返回电脑可达和 GPU 运行状态，桌面启停操作同步恢复或暂停机器学习队列。
+
+r37 修复管理请求的只读请求头错误。小米 13 已实测手机开关停止和再次启动 GPU，手机状态、GPU 容器和服务器队列同步变化。
 
 所有 APK 均为本机生成的测试构建，使用本机 Android 调试证书签名。文件名中的 `arm64` 表示构建目标，部分安装包同时带有其他 ABI 的资源。
 
@@ -29,14 +31,14 @@ r36 修复 GPU 服务停止后手机误报电脑离线、启动开关被禁用�
 ```powershell
 flutter pub get --enforce-lockfile
 $env:IMMICH_ALBUM_FOLDERS_BUILD = 'true'
-flutter build apk --release --target-platform android-arm64 --build-number 3040334
+flutter build apk --release --target-platform android-arm64 --build-number 3040335
 ```
 
 生成文件位于 `mobile/build/app/outputs/flutter-apk/app-release.apk`。此定制构建使用本机 Android 默认调试签名，覆盖安装时需要保持签名证书一致。
 
-管理员设置的配置合并测试及 r36 的五项控制服务回归测试通过，相关 Dart 静态检查通过。r36 已构建并安装到小米 13，静默桌面任务的停止和重启流程已经验证，手机管理员界面的完整交互验证仍待完成。
+五项 Dart 管理请求及配置合并测试、五项 Python 控制服务回归测试通过，相关 Dart 静态检查通过。r37 已构建并安装到小米 13，手机和静默桌面任务的停止、重新启动流程均已验证。
 
-本地缺少 r28 和 r29 安装包，归档包含 r1–r27 和 r30–r36。
+本地缺少 r28 和 r29 安装包，归档包含 r1–r27 和 r30–r37。
 
 ## 上游与许可
 

@@ -51,7 +51,7 @@ class ServerAdminService {
 
   Future<dynamic> request(String method, String path, [Object? body]) async {
     final response = await client.invokeAPI(
-      path, method, const [], body, const {}, const {}, body == null ? null : 'application/json',
+      path, method, const [], body, <String, String>{}, const {}, body == null ? null : 'application/json',
     ).timeout(const Duration(seconds: 110));
     final text = utf8.decode(response.bodyBytes);
     if (response.statusCode >= 400) {
