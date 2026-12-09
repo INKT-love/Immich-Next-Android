@@ -5,10 +5,12 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/domain/models/album/album.model.dart';
 import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
 import 'package:immich_mobile/domain/models/store.model.dart';
+import 'package:immich_mobile/domain/services/album_gallery_sync_compute.dart';
 import 'package:immich_mobile/domain/services/album_original_download.dart';
 import 'package:immich_mobile/domain/services/backup_album_name.dart';
 import 'package:immich_mobile/domain/services/gallery_sync_state.dart';
@@ -82,6 +84,65 @@ const _unfiledAlbumId = 'immich-unfiled';
 const _galleryRoot = 'DCIM/';
 const _unfiledPath = 'DCIM/Immich/';
 const _legacyUnfiledPath = 'Pictures/Immich/';
+const _progressEventInterval = Duration(milliseconds: 250);
+
+class ProgressEventThrottle<T> {
+  ProgressEventThrottle({required this.interval, required this.emit});
+
+  final Duration interval;
+  final void Function(T) emit;
+  Timer? _timer;
+  T? _pending;
+  bool _isActive = false;
+  bool _hasPending = false;
+
+  void add(T value, {bool immediate = false}) {
+    if (immediate) {
+      _timer?.cancel();
+      _timer = null;
+      _pending = null;
+      _hasPending = false;
+      _isActive = false;
+      emit(value);
+      return;
+    }
+
+    if (_isActive) {
+      _pending = value;
+      _hasPending = true;
+      return;
+    }
+
+    emit(value);
+    _startWindow();
+  }
+
+  void dispose() {
+    _timer?.cancel();
+    _timer = null;
+    _pending = null;
+    _hasPending = false;
+    _isActive = false;
+  }
+
+  void _startWindow() {
+    _isActive = true;
+    _timer = Timer(interval, () {
+      _timer = null;
+      if (!_hasPending) {
+        _isActive = false;
+        return;
+      }
+
+      final pending = _pending as T;
+      _pending = null;
+      _hasPending = false;
+      emit(pending);
+      _startWindow();
+    });
+  }
+}
+
 const AlbumGallerySyncResult albumGalleryIdle = (
   status: AlbumGallerySyncStatus.idle,
   downloaded: 0,
@@ -167,6 +228,14 @@ class AlbumGallerySyncService {
   final _DownloadOriginal _downloadOriginal;
   final _logger = Logger('AlbumGallerySync');
   final _events = StreamController<AlbumGallerySyncResult>.broadcast();
+  late final _progressEventThrottle = ProgressEventThrottle<AlbumGallerySyncResult>(
+    interval: _progressEventInterval,
+    emit: (event) {
+      if (!_events.isClosed) {
+        _events.add(event);
+      }
+    },
+  );
   Future<AlbumGallerySyncResult>? _active;
   Completer<void>? _stop;
   bool _awaitingMoveConsent = false;
@@ -175,6 +244,7 @@ class AlbumGallerySyncService {
 
   void dispose() {
     cancel();
+    _progressEventThrottle.dispose();
     unawaited(_events.close());
   }
 
@@ -197,9 +267,7 @@ class AlbumGallerySyncService {
 
   AlbumGallerySyncResult _report(AlbumGallerySyncResult result) {
     state = result;
-    if (!_events.isClosed) {
-      _events.add(state);
-    }
+    _progressEventThrottle.add(result, immediate: result.status != .running || result.total == null);
     unawaited(_updateProgressNotification(result));
     return state;
   }
@@ -333,7 +401,7 @@ class AlbumGallerySyncService {
       final syncState = _syncState(Uri.parse(endpoint), user.id);
       final deleted = mirror ? await syncState.deletedPhotos() : <String, Set<String>>{};
       final phone = await _scanDevice(mirror);
-      var local = _photoFolders(phone);
+      var photosForMatching = phone;
       final phoneTrashHashes = {
         for (final photo in phone)
           if (photo.state == 'trash') photo.hash,
@@ -443,7 +511,7 @@ class AlbumGallerySyncService {
         }
         if (!shouldStop()) {
           final reconciled = changes.isEmpty ? phone : await _scanDevice(true);
-          local = _photoFolders(reconciled);
+          photosForMatching = reconciled;
           final acknowledged = {
             for (final photo in reconciled)
               if (photo.state == 'trash' &&
@@ -458,7 +526,20 @@ class AlbumGallerySyncService {
         }
       }
 
-      final pairs = _matchAlbums(remote, local, previous);
+      final prepared = await prepareAlbumGallerySync(
+        photos: photosForMatching,
+        albums: [for (final album in remote) (id: album.id, name: album.name)],
+        previous: {
+          for (final entry in previous.entries) entry.key: (path: entry.value.path, photos: entry.value.photos),
+        },
+        unfiledAlbumId: _unfiledAlbumId,
+        unfiledPath: _unfiledPath,
+        galleryRoot: _galleryRoot,
+      );
+      var local = prepared.folders;
+      final pairs = <String, _AlbumPair>{
+        for (final album in remote) album.id: _AlbumPair(album, prepared.albumPaths[album.id]!),
+      };
       final moves = <Map<String, String>>[];
       final movedOnServer = <String, Set<String>>{};
       final movedOnDevice = <String, Set<String>>{};
@@ -703,7 +784,7 @@ class AlbumGallerySyncService {
         final blocked = await _applyDeviceChanges('syncPruneCopies', redundantCopies, requestMoveAccess, shouldStop);
         denied |= blocked.isNotEmpty;
         changed += redundantCopies.length - blocked.length;
-        local = _photoFolders(await _scanDevice(false));
+        local = await _photoFolders(await _scanDevice(false));
       }
 
       final uniqueMoves = <String, Map<String, String>>{};
@@ -722,11 +803,11 @@ class AlbumGallerySyncService {
           final blocked = await _applyDeviceChanges('syncMove', uniqueMoves.values, requestMoveAccess, shouldStop);
           denied |= blocked.isNotEmpty;
           changed += uniqueMoves.length - blocked.length;
-          local = _photoFolders(await _scanDevice(false));
+          local = await _photoFolders(await _scanDevice(false));
         } on Exception catch (error, stack) {
           failed++;
           _logger.warning('Could not move phone photos', error, stack);
-          local = _photoFolders(await _scanDevice(false));
+          local = await _photoFolders(await _scanDevice(false));
         }
       }
 
@@ -765,11 +846,9 @@ class AlbumGallerySyncService {
             final photo = local[destination]?[hash];
             // RemoteAsset.createdAt holds the server's fileCreatedAt (capture time).
             final date = entry.value.createdAt.millisecondsSinceEpoch;
-            if (photo case _PhonePhoto(
-              :final id,
-              downloadDate: final downloadedAt?,
-            ) when (date / 1000).floor() != downloadedAt) {
-              datesToRestore[id] = {'id': id, 'hash': hash, 'date': date};
+            final downloadedAt = photo?.downloadDate;
+            if (photo != null && downloadedAt != null && (date / 1000).floor() != downloadedAt) {
+              datesToRestore[photo.id] = {'id': photo.id, 'hash': hash, 'date': date};
             }
             continue;
           }
@@ -798,7 +877,13 @@ class AlbumGallerySyncService {
 
       await runAlbumDownloads(
         pending.values,
-        concurrency: SettingsRepository.instance.appConfig.backup.downloadConcurrency,
+        concurrency: albumDownloadConcurrency(
+          configured: SettingsRepository.instance.appConfig.backup.downloadConcurrency,
+          appInForeground: switch (WidgetsBinding.instance.lifecycleState) {
+            AppLifecycleState.resumed || AppLifecycleState.inactive => true,
+            _ => false,
+          },
+        ),
         shouldStop: () => shouldStop() || downloadStop.isCompleted,
         download: (job) async {
           if (!await _onWifi()) {
@@ -842,7 +927,7 @@ class AlbumGallerySyncService {
             final destination = saved?['path'] ?? job.destination;
             if (savedId != null) {
               final folder = local.putIfAbsent(destination, () => {});
-              folder[job.hash] = _PhonePhoto(savedId, job.hash, destination, 'present');
+              folder[job.hash] = (id: savedId, hash: job.hash, path: destination, state: 'present', downloadDate: null);
               downloaded++;
               report(.running);
             } else {
@@ -1101,54 +1186,18 @@ class AlbumGallerySyncService {
     final rows = await albumGalleryChannel.invokeListMethod<Map<dynamic, dynamic>>('syncScan', includeTrash) ?? [];
     return [
       for (final row in rows)
-        _PhonePhoto(
-          row['id'] as String,
-          row['hash'] as String,
-          row['path'] as String,
-          row['state'] as String? ?? 'present',
+        (
+          id: row['id'] as String,
+          hash: row['hash'] as String,
+          path: row['path'] as String,
+          state: row['state'] as String? ?? 'present',
           downloadDate: int.tryParse(row['downloadDate'] as String? ?? ''),
         ),
     ];
   }
 
-  Map<String, Map<String, _PhonePhoto>> _photoFolders(List<_PhonePhoto> photos) {
-    final result = <String, Map<String, _PhonePhoto>>{};
-    for (final photo in photos.where((photo) => photo.state == 'present')) {
-      (result[photo.path] ??= {})[photo.hash.isEmpty ? 'id:${photo.id}' : photo.hash] = photo;
-    }
-    return result;
-  }
-
-  Map<String, _AlbumPair> _matchAlbums(
-    List<RemoteAlbum> remote,
-    Map<String, Map<String, _PhonePhoto>> local,
-    Map<String, _AlbumLink> previous,
-  ) {
-    final pairs = <String, _AlbumPair>{};
-    final previouslyPaired = previous.values.map((link) => link.path).toSet();
-    for (final album in remote) {
-      if (album.id == _unfiledAlbumId) {
-        pairs[album.id] = _AlbumPair(album, _unfiledPath);
-        continue;
-      }
-      final old = previous[album.id];
-      var path = _selectPath(album.name, local, includeLegacy: true);
-      if (old != null) {
-        path = old.path;
-        if (!local.containsKey(path) && old.photos.isNotEmpty) {
-          final renamed = local.entries.where((folder) => !previouslyPaired.contains(folder.key)).where((folder) {
-            // Require every previously paired file to keep its MediaStore identity.
-            return old.photos.entries.every((entry) => folder.value[entry.key]?.id == entry.value);
-          }).toList();
-          if (renamed.length == 1) {
-            path = renamed.single.key;
-          }
-        }
-      }
-      pairs[album.id] = _AlbumPair(album, path);
-    }
-    return pairs;
-  }
+  Future<Map<String, Map<String, _PhonePhoto>>> _photoFolders(List<_PhonePhoto> photos) =>
+      indexAlbumGalleryPhotos(photos);
 
   static String _downloadPath(_AlbumPair pair, Map<String, Map<String, _PhonePhoto>> local) =>
       pair.path.startsWith(_galleryRoot) ? pair.path : _selectPath(pair.album.name, local);
@@ -1170,27 +1219,13 @@ class AlbumGallerySyncService {
     Map<String, Map<String, _PhonePhoto>> local, {
     String? preferredParent,
     bool includeLegacy = false,
-  }) {
-    final matching =
-        local.keys
-            .where((path) => (includeLegacy || path.startsWith(_galleryRoot)) && _key(_nameOf(path)) == _key(name))
-            .toList()
-          ..sort((a, b) {
-            if (a.startsWith(_galleryRoot) != b.startsWith(_galleryRoot)) {
-              return a.startsWith(_galleryRoot) ? -1 : 1;
-            }
-            final count = local[b]!.length.compareTo(local[a]!.length);
-            return count == 0 ? a.compareTo(b) : count;
-          });
-    if (matching.isNotEmpty) {
-      return matching.first;
-    }
-    var leaf = safeAlbumFileName(name).replaceAll(RegExp(r'^[. ]+|[. ]+$'), '');
-    if (leaf.isEmpty) {
-      leaf = 'Immich';
-    }
-    return '${preferredParent ?? _galleryRoot}${String.fromCharCodes(leaf.runes.take(64))}/';
-  }
+  }) => selectGalleryFolderPath(
+    name,
+    local,
+    galleryRoot: _galleryRoot,
+    preferredParent: preferredParent,
+    includeLegacy: includeLegacy,
+  );
 
   static String _nameOf(String path) => path.substring(0, path.length - 1).split('/').last;
   static String _parentOf(String path) => path.substring(0, path.lastIndexOf('/', path.length - 2) + 1);
@@ -1199,14 +1234,7 @@ class AlbumGallerySyncService {
       checksum != null && RegExp(r'^[A-Za-z0-9+/]{27}=$').hasMatch(checksum);
 }
 
-class _PhonePhoto {
-  const _PhonePhoto(this.id, this.hash, this.path, this.state, {this.downloadDate});
-  final String id;
-  final String hash;
-  final String path;
-  final String state;
-  final int? downloadDate;
-}
+typedef _PhonePhoto = AlbumGallerySyncPhoto;
 
 class _AlbumPair {
   _AlbumPair(this.album, this.path);

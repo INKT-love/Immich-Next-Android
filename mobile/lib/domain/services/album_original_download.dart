@@ -37,6 +37,9 @@ Future<void> runAlbumDownloads<T>(
 
 bool isRetryableTransferStatus(int status) => status == 408 || status == 429 || status >= 500;
 
+int albumDownloadConcurrency({required int configured, required bool appInForeground}) =>
+    configured.clamp(1, appInForeground ? 2 : maxTransferConcurrency);
+
 class OriginalDownloadHttpException implements Exception {
   const OriginalDownloadHttpException(this.status);
 

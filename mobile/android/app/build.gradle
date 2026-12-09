@@ -42,7 +42,7 @@ android {
     targetSdk = flutter.targetSdkVersion
     versionCode flutter.versionCode
     versionName flutter.versionName
-    resValue "string", "app_name", "Immich"
+    resValue "string", "app_name", "Immich Next"
     buildConfigField "boolean", "PASSKEYS", "true"
   }
 
@@ -74,7 +74,7 @@ android {
       def prNumber = System.getenv("PR_NUMBER")
       if (albumFoldersBuild) {
         applicationIdSuffix '.albumfolders'
-        resValue 'string', 'app_name', 'Immich 文件夹版'
+        resValue 'string', 'app_name', 'Immich Next'
       } else if (prNumber) {
         applicationIdSuffix ".pr${prNumber}"
         versionNameSuffix "-pr${prNumber}"

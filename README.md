@@ -4,13 +4,15 @@
 
 ## 当前版本
 
-源码对应 Android r38。应用 ID 为 `app.alextran.immich.albumfolders`，版本为 `3.4.2+3040336`。`Releases` 中保存了 36 个 APK。早期 APK 的对应历史源码修订没有留存，历史发布条目用于下载和归档。
+源码对应 Android r41。应用 ID 为 `app.alextran.immich.albumfolders`，版本为 `3.4.2+3040339`，安装后显示名称为 `Immich Next`。`Releases` 中保存了 37 个 APK。早期 APK 的对应历史源码修订没有留存，历史发布条目用于下载和归档。
 
 r36 修复 GPU 服务停止后手机误报电脑离线、启动开关被禁用的问题。控制接口分别返回电脑可达和 GPU 运行状态，桌面启停操作同步恢复或暂停机器学习队列。
 
 r37 修复管理请求的只读请求头错误。小米 13 已实测手机开关停止和再次启动 GPU，手机状态、GPU 容器和服务器队列同步变化。
 
 r38 通过当前连接的 Immich 服务器转发电脑 GPU 启停指令。内外网连接共用管理员会话和同一个开关，服务器校验管理员身份后联系电脑控制 API。电脑关机时显示离线，用户通过米家开机后可再次手动启用机器学习。
+
+r41 优化相册同步期间的首页滑动卡顿。手机照片分组和相册目录匹配移到 worker isolate，前台原图下载并发降到 2，同步进度更新合并到每 250 毫秒一次，首页缩略图预加载范围缩到一屏。
 
 所有 APK 均为本机生成的测试构建，使用本机 Android 调试证书签名。文件名中的 `arm64` 表示构建目标，部分安装包同时带有其他 ABI 的资源。
 
@@ -33,14 +35,14 @@ r38 通过当前连接的 Immich 服务器转发电脑 GPU 启停指令。内外
 ```powershell
 flutter pub get --enforce-lockfile
 $env:IMMICH_ALBUM_FOLDERS_BUILD = 'true'
-flutter build apk --release --target-platform android-arm64 --build-number 3040336
+flutter build apk --release --target-platform android-arm64 --build-number 3040339
 ```
 
 生成文件位于 `mobile/build/app/outputs/flutter-apk/app-release.apk`。此定制构建使用本机 Android 默认调试签名，覆盖安装时需要保持签名证书一致。
 
-六项 Dart 管理请求及配置合并测试、十项 Python 控制和转发回归测试通过，相关 Dart 静态检查通过。r38 已构建并安装到小米 13。r37 的手机启停流程已完成实机验证。
+本版 8 项图库同步和下载测试通过，Dart 静态检查通过。r41 已安装到小米 13，相册下载期间的首页滑动体验待实机验收。
 
-本地缺少 r28 和 r29 安装包，归档包含 r1–r27 和 r30–r38。
+本仓库共归档 37 个已发布 APK。r28 和 r29 的安装包缺失。
 
 ## 上游与许可
 

@@ -33,6 +33,13 @@ void main() {
     expect(adjusted.backup.downloadConcurrency, 16);
   });
 
+  test('uses a smaller album download pool while the app is visible', () {
+    expect(albumDownloadConcurrency(configured: 16, appInForeground: true), 2);
+    expect(albumDownloadConcurrency(configured: 4, appInForeground: true), 2);
+    expect(albumDownloadConcurrency(configured: 2, appInForeground: true), 2);
+    expect(albumDownloadConcurrency(configured: 16, appInForeground: false), 16);
+  });
+
   test('download pool starts sixteen jobs by default and drains the entire queue', () async {
     final started = <int>[];
     final reachedLimit = Completer<void>();

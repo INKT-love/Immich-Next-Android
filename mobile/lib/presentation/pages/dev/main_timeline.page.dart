@@ -44,6 +44,7 @@ class _MainTimelinePageState extends ConsumerState<MainTimelinePage> {
       topSliverWidget: const SliverToBoxAdapter(child: MemoryLane()),
       topSliverWidgetHeight: hasMemories ? 200 : 0,
       showStorageIndicator: true,
+      cacheExtentInViewports: 1,
     );
   }
 }
