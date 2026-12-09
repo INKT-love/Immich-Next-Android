@@ -16,19 +16,25 @@
 - Android 端相册目录下载、局域网服务器发现和同步进度通知。
 - `server/album-gallery-sync` 保存相册同步所需的服务器扩展代码。
 
-局域网机器学习控制服务需要单独部署，并在管理员页面配置其地址。这个仓库不包含用户电脑的 WSL、SSH、启动任务、密钥或网络地址配置。
+服务器扩展源码位于 `server/album-gallery-sync` 和 `server/local-machine-learning`。手机从服务器机器学习 URL 获取主机地址，通过 HTTP 3004 端口访问配套控制 API。后者目录包含可配置的 WSL、Windows 静默控制和服务器队列检测脚本。
 
 ## 构建 Android APK
 
-需要 Flutter 3.47.2、Dart 3.13、JDK 21、Android SDK，以及 Rust 1.99.1 和 Android Rust target `aarch64-linux-android`。在 `mobile` 目录执行：
+需要 Flutter 3.47.2、Dart 3.13、JDK 21、Android SDK 36、Build Tools 36.0.0 和 Rust 1.99.1。Android 构建使用 `aarch64-linux-android` Rust target，Windows 上执行 Flutter 测试使用 `x86_64-pc-windows-msvc`。NDK 版本由 Flutter 指定。
+
+源码已包含 OpenAPI 客户端、Dart 数据模型、翻译、平台通道和原生绑定等生成代码。在 `mobile` 目录执行以下命令。
 
 ```powershell
-flutter pub get
+flutter pub get --enforce-lockfile
 $env:IMMICH_ALBUM_FOLDERS_BUILD = 'true'
 flutter build apk --release --target-platform android-arm64 --build-number 3040333
 ```
 
 生成文件位于 `mobile/build/app/outputs/flutter-apk/app-release.apk`。没有提供个人发布签名密钥时，Gradle 使用 Android 默认调试签名。
+
+管理员设置的自动配置合并测试已通过。r35 曾构建并安装到小米 13，手机管理员界面的完整交互验证仍待完成。
+
+本地缺少 r28 和 r29 安装包，归档包含 r1–r27 和 r30–r35。
 
 ## 上游与许可
 

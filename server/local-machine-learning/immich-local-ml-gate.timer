@@ -1,0 +1,12 @@
+[Unit]
+Description=Retry the local Immich machine learning service every 30 seconds
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=3s
+Persistent=true
+Unit=immich-local-ml-gate.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Gate Immich machine learning queues on the local PC service health
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/immich-local-ml-gate
+TimeoutStartSec=90
+User=root
+UMask=0077
+NoNewPrivileges=true

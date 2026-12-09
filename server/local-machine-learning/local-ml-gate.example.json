@@ -1,0 +1,4 @@
+{
+  "api_base": "http://127.0.0.1:2283/api",
+  "api_key": "REPLACE_WITH_SCOPED_ADMIN_API_KEY"
+}
