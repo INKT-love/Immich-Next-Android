@@ -6,7 +6,7 @@
 
 源码对应 Android r35。应用 ID 为 `app.alextran.immich.albumfolders`，版本为 `3.4.2+3040333`。`Releases` 中保存了本机已有的 33 个历史 APK。早期 APK 的对应历史源码修订没有留存，因此历史发布条目只用于下载和归档，当前分支保存 r35 源码。
 
-所有 APK 均为本机生成的测试构建，不是 Google Play 发布包。文件名中的 `arm64` 表示构建目标；部分安装包同时带有其他 ABI 的资源。
+所有 APK 均为本机生成的测试构建，使用本机 Android 调试证书签名。文件名中的 `arm64` 表示构建目标，部分安装包同时带有其他 ABI 的资源。
 
 ## 功能
 
@@ -30,7 +30,7 @@ $env:IMMICH_ALBUM_FOLDERS_BUILD = 'true'
 flutter build apk --release --target-platform android-arm64 --build-number 3040333
 ```
 
-生成文件位于 `mobile/build/app/outputs/flutter-apk/app-release.apk`。没有提供个人发布签名密钥时，Gradle 使用 Android 默认调试签名。
+生成文件位于 `mobile/build/app/outputs/flutter-apk/app-release.apk`。此定制构建使用本机 Android 默认调试签名，覆盖安装时需要保持签名证书一致。
 
 管理员设置的自动配置合并测试已通过。r35 曾构建并安装到小米 13，手机管理员界面的完整交互验证仍待完成。
 
