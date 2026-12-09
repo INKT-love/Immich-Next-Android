@@ -1,4 +1,4 @@
-# 局域网 GPU 机器学习控制
+# GPU 机器学习远程控制
 
 此目录保存手机管理员页面使用的配套服务和静默启动脚本，适用于 Windows、WSL 和远程 Linux Immich 服务器。
 
@@ -26,4 +26,14 @@ API 监听 3004 端口，接受 `GET /control` 查询状态和 `POST /control` �
 
 安装同名 `.service` 和 `.timer` 到 `/etc/systemd/system/`，执行 `systemctl daemon-reload` 和 `systemctl enable --now immich-local-ml-gate.timer`。该 timer 检查电脑服务可达性，离线时暂停机器学习队列。
 
-手机需要能够访问电脑的 3004 端口。服务器的 `machineLearning.urls` 指向电脑的 3003 端口，手机以该 URL 的主机地址访问控制服务。
+服务器的 `machineLearning.urls` 指向电脑的 3003 端口。r38 手机客户端使用当前 Immich API 地址请求 `/api/local-machine-learning/control`，由服务器连接电脑的 3004 控制端口。
+
+## 手机内外网控制转发
+
+将 `immich-ml-relay.py` 安装到 `/opt/immich-local-ml/immich-ml-relay.py`，将 `immich-ml-relay.service` 安装到 `/etc/systemd/system/`。运行 `systemctl daemon-reload` 和 `systemctl enable --now immich-ml-relay.service`。转发服务监听 `127.0.0.1:2293`，默认通过 `http://127.0.0.1:2284/api` 校验 Immich 会话，可用服务环境变量 `IMMICH_API` 设置实际 API 地址。
+
+把 `immich-ml-relay.nginx.conf` 作为 Nginx 片段包含在每个 Immich 入口的 `server` 块中，包括内网和外网域名，检查 `nginx -t` 成功后重新加载 Nginx。
+
+转发服务读取 `/etc/immich/local-ml-host-ip` 获取电脑地址，使用请求中的 Immich 会话校验管理员身份，再向电脑固定的 3004 端口转发 `status`、`start` 或 `stop`。请求体只接受操作名称，地址随电脑连接维护脚本更新。
+
+手机在家和外出时都使用同一个机器学习开关。电脑控制服务在线而 GPU 停止时仍可手动启动。电脑关机或失联时状态返回离线，启动请求提示用户通过米家开机后重试。

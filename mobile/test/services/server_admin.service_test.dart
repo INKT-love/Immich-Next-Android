@@ -8,6 +8,25 @@ import 'package:openapi/api.dart';
 
 void main() {
   group('ServerAdminService requests', () {
+    test('uses the active public Immich endpoint for GPU status and control', () async {
+      final requests = <http.Request>[];
+      final client = ApiClient(basePath: 'https://photos.example.test/immich/api')
+        ..addDefaultHeader('Authorization', 'Bearer test-session')
+        ..client = MockClient((request) async {
+          requests.add(request);
+          expect(request.url.toString(), 'https://photos.example.test/immich/api/local-machine-learning/control');
+          expect(request.headers['authorization'], 'Bearer test-session');
+          return http.Response('{"online":true,"gpu_online":false,"manual_enabled":false}', 200);
+        });
+      final service = ServerAdminService(client);
+      expect((await service.machineLearningStatus())['online'], true);
+      await service.setMachineLearning(true);
+      await service.setMachineLearning(false);
+      expect(requests.map((request) => request.method), ['GET', 'POST', 'POST']);
+      expect(jsonDecode(requests[1].body), {'action': 'start'});
+      expect(jsonDecode(requests[2].body), {'action': 'stop'});
+    });
+
     test('loads configuration through ApiClient with mutable request headers', () async {
       final client = ApiClient(basePath: 'http://immich.example/api')
         ..addDefaultHeader('x-test-header', 'present')

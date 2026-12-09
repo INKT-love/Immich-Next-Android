@@ -4,8 +4,6 @@ import 'dart:convert';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:immich_mobile/domain/models/store.model.dart';
-import 'package:immich_mobile/entities/store.entity.dart';
 import 'package:immich_mobile/services/server_admin.service.dart';
 import 'package:openapi/api.dart';
 
@@ -181,13 +179,9 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
       final retainPendingChanges = !resetEdited &&
           state.before.isNotEmpty &&
           jsonEncode(state.before) != jsonEncode(state.edited);
-      final localControl = localMlControlService(mlUrl);
-      final accessToken = Store.tryGet(StoreKey.accessToken);
       Map<String, dynamic> remote;
       try {
-        remote = accessToken == null
-            ? {'online': false, 'gpu_online': false, 'manual_enabled': false}
-            : await localControl.request('GET', '/control', accessToken).timeout(const Duration(seconds: 5));
+        remote = await _service.machineLearningStatus().timeout(const Duration(seconds: 8));
       } catch (_) {
         remote = {'online': false, 'gpu_online': false, 'manual_enabled': false};
       }
@@ -356,17 +350,7 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
     }
     state = state.copyWith(saving: true, clearError: true);
     try {
-      final accessToken = Store.tryGet(StoreKey.accessToken);
-      if (accessToken == null) {
-        throw const AdminRequestException('登录已过期，请重新登录');
-      }
-      final machineLearning = state.edited['machineLearning'] as Map<String, dynamic>;
-      final mlUrls = machineLearning['urls'] as List<dynamic>;
-      final mlUrl = mlUrls.firstOrNull?.toString();
-      final localControl = localMlControlService(mlUrl);
-      final result = await localControl.request(
-        'POST', '/control', accessToken, {'action': enabled ? 'start' : 'stop'},
-      );
+      final result = await _service.setMachineLearning(enabled);
       state = state.copyWith(
         machineLearningOnline: result['online'] == true,
         machineLearningGpuOnline: result['gpu_online'] == true,
