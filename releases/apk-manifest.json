@@ -1,0 +1,535 @@
+{
+  "sourceRevision": "r35",
+  "count": 33,
+  "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750",
+  "artifacts": [
+    {
+      "revision": 1,
+      "tag": "v3.4.2-r1",
+      "file": "Immich-3.4.2-Album-Folders-arm64.apk",
+      "sizeBytes": 196123575,
+      "sha256": "BB83CEC727B551C8F7839C29DDA6D6C417BE05A4A7606D19992BC76622168B36",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040299,
+      "versionName": "3.4.2-DEBUG",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 2,
+      "tag": "v3.4.2-r2",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r2.apk",
+      "sizeBytes": 196139599,
+      "sha256": "C585101A8ED8E0B8E1C9FD79A7A3FD4904438E93B7DCA404184EFA5A61FD66E2",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040300,
+      "versionName": "3.4.2-DEBUG",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 3,
+      "tag": "v3.4.2-r3",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r3.apk",
+      "sizeBytes": 196161323,
+      "sha256": "21344D32A46DAD87F5DDAC74B92C008EBA5576BABABBC1728E9C92BEF110FAB9",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040301,
+      "versionName": "3.4.2-DEBUG",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 4,
+      "tag": "v3.4.2-r4",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r4.apk",
+      "sizeBytes": 196164095,
+      "sha256": "07C715AC5C632434302A52A0A20C80F48F4E1B8919316697C6C156BCF370CB4A",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040302,
+      "versionName": "3.4.2-DEBUG",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 5,
+      "tag": "v3.4.2-r5",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r5.apk",
+      "sizeBytes": 196169003,
+      "sha256": "5A69C0B58AC7FB6348C2EC960A343D156C4F3DD4CC68447C0D6484B42870AD62",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040303,
+      "versionName": "3.4.2-DEBUG",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 6,
+      "tag": "v3.4.2-r6",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r6-release.apk",
+      "sizeBytes": 102931197,
+      "sha256": "202915801273A466443A115B4F80EF6CD2554EDED04763AD6E6C9A2D52B632F9",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040304,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 7,
+      "tag": "v3.4.2-r7",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r7-release.apk",
+      "sizeBytes": 102931197,
+      "sha256": "9E6A8D9DEC28851F899D0FCD544C11AFFAE4E7783868ADE2C44C65A00E6AE7A4",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040305,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 8,
+      "tag": "v3.4.2-r8",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r8-release.apk",
+      "sizeBytes": 102931197,
+      "sha256": "A03115E573EC28C01EB4B5FAB1AA44018E379BFB231BBAFD23B23D8D5316CB46",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040306,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 9,
+      "tag": "v3.4.2-r9",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r9-release.apk",
+      "sizeBytes": 102996897,
+      "sha256": "E5D44063DD8C1C2D923F979F93891506727F3958CFA63FB7A151BD39CB3AE8EE",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040307,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 10,
+      "tag": "v3.4.2-r10",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r10-release.apk",
+      "sizeBytes": 102996897,
+      "sha256": "3D322AE3ECB87456A449D7BDDD51D4054A488802B27BB2DCA7F3EB231622673D",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040308,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 11,
+      "tag": "v3.4.2-r11",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r11-release.apk",
+      "sizeBytes": 103062545,
+      "sha256": "5A1D0C2D0829EAF38659B08A88439C20D222C93087F380A691DD173E55E5788F",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040309,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 12,
+      "tag": "v3.4.2-r12",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r12-release.apk",
+      "sizeBytes": 103062545,
+      "sha256": "4D293E5C6AFF0538D47729C7FED824F8D9C37A4EE4C5BCA67ECD06F709412F46",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040310,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 13,
+      "tag": "v3.4.2-r13",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r13-release.apk",
+      "sizeBytes": 103128081,
+      "sha256": "7084A0568C3C7D4E8B931B79F643A95213F736CF89D944C8A1CCFFCBF1F2E9CF",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040311,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 14,
+      "tag": "v3.4.2-r14",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r14-release.apk",
+      "sizeBytes": 103128081,
+      "sha256": "37125C8DA63E90553C65C2CC3D1C27CF06E39C7D24E0B6FEAF78C61DAA7187A2",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040312,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 15,
+      "tag": "v3.4.2-r15",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r15-release.apk",
+      "sizeBytes": 103128081,
+      "sha256": "738D6F9D35A736A95261094D5449D65D6E97A23BB9A12A01004E05BAF7B1625E",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040313,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 16,
+      "tag": "v3.4.2-r16",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r16-release.apk",
+      "sizeBytes": 103127981,
+      "sha256": "72AAEE26E6BDA152B34D2531A54C63A3A0A10E47265B0D23BA307AFB0D775B23",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040314,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 17,
+      "tag": "v3.4.2-r17",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r17-release.apk",
+      "sizeBytes": 103127981,
+      "sha256": "03C9DBB01776E8C88C2145AD79845816510DAFF194CBAB661666697CA1F35332",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040315,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 18,
+      "tag": "v3.4.2-r18",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r18-release.apk",
+      "sizeBytes": 103193517,
+      "sha256": "7D3C1FE5E2864D46B0C08C7EAADF180B08321A85C8D40B74F9490D2534C81F4E",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040316,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 19,
+      "tag": "v3.4.2-r19",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r19-release.apk",
+      "sizeBytes": 103193517,
+      "sha256": "FFB5645F9D9B8566D45E25F0D9286A2917C0C2B1A32A8A8DC1D26310AEDF7A7A",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040317,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 20,
+      "tag": "v3.4.2-r20",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r20-release.apk",
+      "sizeBytes": 103193517,
+      "sha256": "98F86B0089B5C4B5B3935E499B0D1A398137F16E52BAFEC59B58DC89BAD2F365",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040318,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 21,
+      "tag": "v3.4.2-r21",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r21-release.apk",
+      "sizeBytes": 103193517,
+      "sha256": "673DFE07E2C4765D331FD62D6279FF43146FE41FD7E8C1EDA90578A70CBE7569",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040319,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 22,
+      "tag": "v3.4.2-r22",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r22-release.apk",
+      "sizeBytes": 103193517,
+      "sha256": "F97BAFD095ECFC8F879FB8F9A7D48B4561FA8505B70CB7B2F5D72D54D61F6DF5",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040320,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 23,
+      "tag": "v3.4.2-r23",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r23-release.apk",
+      "sizeBytes": 103193621,
+      "sha256": "287A84C32D9CA15039ED9E1028DB3519E946E6ED4B5F7C592FFDC189C0DFEE67",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040321,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 24,
+      "tag": "v3.4.2-r24",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r24-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "BD6AD612B53AAC50E8BBE2514C7E7784EF1DD659C388308DEF4D0CC48184DB48",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040322,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 25,
+      "tag": "v3.4.2-r25",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r25-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "3ABBC944E34482C4E1CF9BA2284C52EDE722ADF737F667D8732C69A5488281A6",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040323,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 26,
+      "tag": "v3.4.2-r26",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r26-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "7F3933D7E4E18737BC19B63BF85E55B7995194418C63B23FC9FD09482A050ACB",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040324,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 27,
+      "tag": "v3.4.2-r27",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r27-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "E2CE29D925DD5139B9D416121CE5986AD5696BB65CD995EE36968DFB11C0F6B9",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040325,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 30,
+      "tag": "v3.4.2-r30",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r30-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "FE0ED1855560EF64026251112EA2924DDC307258EE1671D38ABFFEF405CD6339",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040328,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 31,
+      "tag": "v3.4.2-r31",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r31-release.apk",
+      "sizeBytes": 103193649,
+      "sha256": "67A0D3225332736ADF7B5B796F2ED90BBBF2AC2D997EA1596492784328D51DE5",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040329,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 32,
+      "tag": "v3.4.2-r32",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r32-release.apk",
+      "sizeBytes": 103275573,
+      "sha256": "8D96E47A7916653E28A25E4C7A4EC6A29D457C9AC0D46896D17B4F2077BFFF5E",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040330,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 33,
+      "tag": "v3.4.2-r33",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r33-release.apk",
+      "sizeBytes": 103275569,
+      "sha256": "22B982C6AA2B38117BD7F503EC9D6F01E0F97C47EEFBBFC6258F24F15C2F2489",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040331,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 34,
+      "tag": "v3.4.2-r34",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r34-release.apk",
+      "sizeBytes": 103275569,
+      "sha256": "1C57160510D73EC807A93DAB9DBCF99650A780C7BEB1793D00D530874C26E90C",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040332,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 35,
+      "tag": "v3.4.2-r35",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r35-release.apk",
+      "sizeBytes": 103538229,
+      "sha256": "81D36285EB1A5821A20F42BB4A87EB68903CB255AC63D8F376708B53A3A45259",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040333,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    }
+  ]
+}

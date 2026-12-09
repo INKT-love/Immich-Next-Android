@@ -1,0 +1,33 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
+
+tasks.named('wrapper') {
+    distributionType = Wrapper.DistributionType.ALL
+}
+
+subprojects {
+    // immichLocalBuildTools: use the installed SDK tools for this local test build.
+    ["com.android.application", "com.android.library"].each { id ->
+        plugins.withId(id) {
+            androidComponents.finalizeDsl { dsl ->
+                dsl.buildToolsVersion = "36.0.0"
+                dsl.compileSdk = 36
+            }
+        }
+    }
+}
