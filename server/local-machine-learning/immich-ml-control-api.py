@@ -6,6 +6,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LISTEN = ('0.0.0.0', 3004)
@@ -17,7 +18,11 @@ LOCK = threading.Lock()
 
 
 def request(path, token, method='GET', body=None, timeout=12):
-    headers = {'Authorization': 'Bearer ' + token}
+    headers = {
+        'Authorization': 'Bearer ' + token,
+        'x-immich-user-token': token,
+        'Cookie': 'immich_access_token=' + quote(token, safe=''),
+    }
     payload = None
     if body is not None:
         payload = json.dumps(body).encode()
@@ -42,7 +47,8 @@ def control(token, action):
         raise PermissionError('此操作需要管理员权限')
     if action == 'status':
         config = request('/admin/config', token)
-        return {'online': local_online(), 'manual_enabled': bool(config['machineLearning']['enabled']),
+        return {'online': True, 'gpu_online': local_online(),
+                'manual_enabled': bool(config['machineLearning']['enabled']),
                 'local_ml_url': config['machineLearning']['urls'][0]}
     if action not in ('start', 'stop'):
         raise ValueError('Unsupported machine learning action')
@@ -69,7 +75,7 @@ def control(token, action):
                 request('/jobs/' + name, token, 'PUT', {'command': 'start', 'force': False})
     else:
         subprocess.run(['/usr/local/sbin/immich-ml-control', 'stop'], check=True, timeout=45)
-    return {'online': local_online(), 'manual_enabled': enabled,
+    return {'online': True, 'gpu_online': local_online(), 'manual_enabled': enabled,
             'local_ml_url': config['machineLearning']['urls'][0]}
 
 
@@ -108,8 +114,11 @@ class Handler(BaseHTTPRequestHandler):
                 if not 0 < size <= 1024:
                     raise ValueError('请求内容不正确')
                 action = json.loads(self.rfile.read(size)).get('action')
-            with LOCK:
+            if action == 'status':
                 result = control(token, action)
+            else:
+                with LOCK:
+                    result = control(token, action)
             self.respond(200, result)
         except PermissionError as error:
             self.respond(403, {'message': str(error)})
@@ -119,6 +128,8 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(502 if error.code >= 500 else error.code, {'message': 'Immich 服务器请求失败'})
         except (urllib.error.URLError, TimeoutError, OSError, ConnectionError):
             self.respond(503, {'message': '无法连接本机 GPU 服务或 Immich 服务器'})
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            self.respond(503, {'message': 'GPU 服务启动或停止失败，请查看本机服务日志'})
 
     do_GET = route
     do_POST = route

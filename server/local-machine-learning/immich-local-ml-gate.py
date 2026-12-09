@@ -80,14 +80,15 @@ def main():
         restore_after_offline = enabled and not previous.get('online')
         changed_queues = []
         for name in QUEUES:
-            if not online:
+            if args.stop or not online:
                 should_pause = True
-            elif restore_after_offline:
+            elif args.start or restore_after_offline:
                 should_pause = False
             else:
                 continue
             if queues[name]['isPaused'] != should_pause:
                 request('PUT', base + '/queues/' + name, {'isPaused': should_pause}, key=key)
+                queues[name]['isPaused'] = should_pause
                 changed_queues.append(name)
 
         should_scan = enabled and (
@@ -105,7 +106,8 @@ def main():
             last_scan = time.time()
 
         status = {'online': online, 'url': target, 'manual_enabled': enabled,
-                  'queues_paused': not online, 'last_scan': last_scan}
+                  'queues_paused': all(queues[name]['isPaused'] for name in QUEUES),
+                  'last_scan': last_scan}
         temporary = STATE.with_suffix('.tmp')
         temporary.write_text(json.dumps(status, indent=2))
         os.replace(temporary, STATE)

@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "r35",
-  "count": 33,
+  "sourceRevision": "r36",
+  "count": 34,
   "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750",
   "artifacts": [
     {
@@ -523,6 +523,22 @@
       "sha256": "81D36285EB1A5821A20F42BB4A87EB68903CB255AC63D8F376708B53A3A45259",
       "applicationId": "app.alextran.immich.albumfolders",
       "versionCode": 3040333,
+      "versionName": "3.4.2",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "certificateSha256": "2eea05eabbe8ac65bea41457f7cdcab7ad8156a9726f6ed676a811a20fe7a750"
+    },
+    {
+      "revision": 36,
+      "tag": "v3.4.2-r36",
+      "file": "Immich-3.4.2-Album-Folders-arm64-r36-release.apk",
+      "sizeBytes": 103554613,
+      "sha256": "62DA8A681182A187AA87074FC75F55273A7460B4B2B46E85B9634E2A034ED193",
+      "applicationId": "app.alextran.immich.albumfolders",
+      "versionCode": 3040334,
       "versionName": "3.4.2",
       "abis": [
         "arm64-v8a",

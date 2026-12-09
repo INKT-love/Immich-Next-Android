@@ -12,6 +12,8 @@
 
 API 监听 3004 端口，接受 `GET /control` 查询状态和 `POST /control` 执行 `start` 或 `stop`。请求需要 Immich 管理员的 Bearer 会话凭据。API 向 Immich 服务器校验管理员身份，并同步调整机器学习队列。
 
+状态响应中的 `online` 表示电脑控制服务可达，`gpu_online` 表示 GPU 服务已响应，`manual_enabled` 表示服务器已启用机器学习。停止 GPU 后控制服务继续运行，手机可再次启动。
+
 ## Windows 静默控制
 
 `keep-immich-ml-online.ps1` 接受 `-Distro`、`-ServerIp`、`-ServerSshHost`、`-ControlSubnet` 和可选 `-WorkPath` 参数。它将本机 3003 和 3004 端口转发到当前 WSL 地址，每 30 秒重试，并通过已有 SSH 配置向服务器公布本机地址。

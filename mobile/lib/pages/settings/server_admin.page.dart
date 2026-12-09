@@ -79,6 +79,7 @@ class _ServerAdminState {
   final List<Map<String, dynamic>> users;
   final Map<String, dynamic> backups;
   final bool machineLearningOnline;
+  final bool machineLearningGpuOnline;
   final bool manualProcessingEnabled;
   final String? localMachineLearningUrl;
   final bool loading;
@@ -93,6 +94,7 @@ class _ServerAdminState {
     this.users = const [],
     this.backups = const {},
     this.machineLearningOnline = false,
+    this.machineLearningGpuOnline = false,
     this.manualProcessingEnabled = false,
     this.localMachineLearningUrl,
     this.loading = true,
@@ -109,6 +111,7 @@ class _ServerAdminState {
     List<Map<String, dynamic>>? users,
     Map<String, dynamic>? backups,
     bool? machineLearningOnline,
+    bool? machineLearningGpuOnline,
     bool? manualProcessingEnabled,
     String? localMachineLearningUrl,
     bool clearLocalMachineLearningUrl = false,
@@ -125,6 +128,7 @@ class _ServerAdminState {
     users: users ?? this.users,
     backups: backups ?? this.backups,
     machineLearningOnline: machineLearningOnline ?? this.machineLearningOnline,
+    machineLearningGpuOnline: machineLearningGpuOnline ?? this.machineLearningGpuOnline,
     manualProcessingEnabled: manualProcessingEnabled ?? this.manualProcessingEnabled,
     localMachineLearningUrl:
         clearLocalMachineLearningUrl ? null : (localMachineLearningUrl ?? this.localMachineLearningUrl),
@@ -148,7 +152,7 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
     bool includeAdminData = false,
     bool resetEdited = false,
   }) async {
-    if (_refreshing) {
+    if (_refreshing || (state.saving && !resetEdited)) {
       return;
     }
     _refreshing = true;
@@ -182,10 +186,13 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
       Map<String, dynamic> remote;
       try {
         remote = accessToken == null
-            ? {'online': false, 'manual_enabled': false}
+            ? {'online': false, 'gpu_online': false, 'manual_enabled': false}
             : await localControl.request('GET', '/control', accessToken).timeout(const Duration(seconds: 5));
       } catch (_) {
-        remote = {'online': false, 'manual_enabled': false};
+        remote = {'online': false, 'gpu_online': false, 'manual_enabled': false};
+      }
+      if (!mounted || (state.saving && !resetEdited)) {
+        return;
       }
       state = state.copyWith(
         before: retainPendingChanges ? state.before : config,
@@ -197,6 +204,7 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
         users: users,
         backups: backups,
         machineLearningOnline: remote['online'] == true,
+        machineLearningGpuOnline: remote['gpu_online'] == true,
         manualProcessingEnabled: remote['manual_enabled'] == true,
         localMachineLearningUrl: mlUrl,
         loading: false,
@@ -361,6 +369,7 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
       );
       state = state.copyWith(
         machineLearningOnline: result['online'] == true,
+        machineLearningGpuOnline: result['gpu_online'] == true,
         manualProcessingEnabled: result['manual_enabled'] == true,
         localMachineLearningUrl: result['local_ml_url'] as String?,
         queues: [for (final queue in state.queues)
@@ -372,12 +381,12 @@ class _ServerAdminController extends StateNotifier<_ServerAdminState> {
           )],
         clearError: true,
       );
-      unawaited(refresh());
     } catch (error) {
       state = state.copyWith(error: _message(error));
     } finally {
       state = state.copyWith(saving: false);
     }
+    await refresh();
   }
 
   String _message(Object error) => error is AdminRequestException ? error.message : _textFromError(error);
@@ -487,20 +496,27 @@ class _MachineLearningCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final zh = Localizations.localeOf(context).languageCode == 'zh';
     final running = state.manualProcessingEnabled;
+    final gpuOnline = state.machineLearningGpuOnline;
     final canStart = !state.manualProcessingEnabled && state.machineLearningOnline;
     final url = state.localMachineLearningUrl;
+    final status = !state.machineLearningOnline
+        ? (zh ? '本机离线' : 'Local PC offline')
+        : running && gpuOnline
+            ? (zh ? '运行中' : 'Running')
+            : running
+                ? (zh ? 'GPU 服务未运行' : 'GPU service stopped')
+                : gpuOnline
+                    ? (zh ? '已连接，等待启动' : 'Connected, idle')
+                    : (zh ? '已连接，GPU 已关闭' : 'Connected, GPU stopped');
     return Card(child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ListTile(contentPadding: EdgeInsets.zero, leading: Icon(Icons.memory, color: running ? Colors.green : null),
           title: Text(zh ? '本机 GPU 机器学习' : 'Local GPU machine learning'),
-          subtitle: Text(zh ? (running ? '运行中' : state.machineLearningOnline ? '已连接，等待启动' : '本机离线')
-              : (running ? 'Running' : state.machineLearningOnline ? 'Connected, idle' : 'Local PC offline')),
+          subtitle: Text(status),
           trailing: state.saving
               ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
               : Switch.adaptive(value: running, onChanged: canStart || running ? onToggle : null)),
         if (url != null) SelectableText(url, style: Theme.of(context).textTheme.bodySmall),
-        if (!state.machineLearningOnline && zh)
-          Text('请先在本机启动 WSL GPU 服务，然后刷新页面。', style: Theme.of(context).textTheme.bodySmall),
       ],
     )));
   }
