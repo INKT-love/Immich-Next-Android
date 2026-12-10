@@ -5,7 +5,7 @@
   "artifacts": [
     {
       "revision": 1,
-      "tag": "v3.4.2-r1",
+      "tag": "v3.4.2-r01",
       "file": "Immich-3.4.2-Album-Folders-arm64.apk",
       "sizeBytes": 196123575,
       "sha256": "BB83CEC727B551C8F7839C29DDA6D6C417BE05A4A7606D19992BC76622168B36",
@@ -21,7 +21,7 @@
     },
     {
       "revision": 2,
-      "tag": "v3.4.2-r2",
+      "tag": "v3.4.2-r02",
       "file": "Immich-3.4.2-Album-Folders-arm64-r2.apk",
       "sizeBytes": 196139599,
       "sha256": "C585101A8ED8E0B8E1C9FD79A7A3FD4904438E93B7DCA404184EFA5A61FD66E2",
@@ -37,7 +37,7 @@
     },
     {
       "revision": 3,
-      "tag": "v3.4.2-r3",
+      "tag": "v3.4.2-r03",
       "file": "Immich-3.4.2-Album-Folders-arm64-r3.apk",
       "sizeBytes": 196161323,
       "sha256": "21344D32A46DAD87F5DDAC74B92C008EBA5576BABABBC1728E9C92BEF110FAB9",
@@ -53,7 +53,7 @@
     },
     {
       "revision": 4,
-      "tag": "v3.4.2-r4",
+      "tag": "v3.4.2-r04",
       "file": "Immich-3.4.2-Album-Folders-arm64-r4.apk",
       "sizeBytes": 196164095,
       "sha256": "07C715AC5C632434302A52A0A20C80F48F4E1B8919316697C6C156BCF370CB4A",
@@ -69,7 +69,7 @@
     },
     {
       "revision": 5,
-      "tag": "v3.4.2-r5",
+      "tag": "v3.4.2-r05",
       "file": "Immich-3.4.2-Album-Folders-arm64-r5.apk",
       "sizeBytes": 196169003,
       "sha256": "5A69C0B58AC7FB6348C2EC960A343D156C4F3DD4CC68447C0D6484B42870AD62",
@@ -85,7 +85,7 @@
     },
     {
       "revision": 6,
-      "tag": "v3.4.2-r6",
+      "tag": "v3.4.2-r06",
       "file": "Immich-3.4.2-Album-Folders-arm64-r6-release.apk",
       "sizeBytes": 102931197,
       "sha256": "202915801273A466443A115B4F80EF6CD2554EDED04763AD6E6C9A2D52B632F9",
@@ -101,7 +101,7 @@
     },
     {
       "revision": 7,
-      "tag": "v3.4.2-r7",
+      "tag": "v3.4.2-r07",
       "file": "Immich-3.4.2-Album-Folders-arm64-r7-release.apk",
       "sizeBytes": 102931197,
       "sha256": "9E6A8D9DEC28851F899D0FCD544C11AFFAE4E7783868ADE2C44C65A00E6AE7A4",
@@ -117,7 +117,7 @@
     },
     {
       "revision": 8,
-      "tag": "v3.4.2-r8",
+      "tag": "v3.4.2-r08",
       "file": "Immich-3.4.2-Album-Folders-arm64-r8-release.apk",
       "sizeBytes": 102931197,
       "sha256": "A03115E573EC28C01EB4B5FAB1AA44018E379BFB231BBAFD23B23D8D5316CB46",
@@ -133,7 +133,7 @@
     },
     {
       "revision": 9,
-      "tag": "v3.4.2-r9",
+      "tag": "v3.4.2-r09",
       "file": "Immich-3.4.2-Album-Folders-arm64-r9-release.apk",
       "sizeBytes": 102996897,
       "sha256": "E5D44063DD8C1C2D923F979F93891506727F3958CFA63FB7A151BD39CB3AE8EE",
